@@ -1,0 +1,118 @@
+<div class="tienda-page w-full px-6 py-6 mx-auto">
+  <div class="tienda-card relative flex flex-col min-w-0 break-words">
+    <div class="tienda-header">
+      <div>
+        <h6>Tienda</h6>
+        <p>{{ disponibles() }} producto(s) disponibles</p>
+      </div>
+
+      <div class="tienda-tools">
+        <div class="tienda-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <input #buscador type="search" placeholder="Buscar productos..."
+            [value]="busqueda()" (input)="busqueda.set(buscador.value)">
+        </div>
+
+        <a routerLink="/carrito" class="tienda-cart" aria-label="Ver carrito">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h2l2.4 10.2a1 1 0 001 .8h8.9a1 1 0 001-.8L20 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="9" cy="19" r="1.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <circle cx="17" cy="19" r="1.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          </svg>
+          <span>Carrito</span>
+          @if (carrito.cantidadTotal() > 0) {
+            <b>{{ carrito.cantidadTotal() }}</b>
+          }
+        </a>
+      </div>
+    </div>
+
+    <div class="tienda-filters" aria-label="Filtros de categoria">
+      <button type="button" [class.filter-active]="categoria() === null" (click)="categoria.set(null)">Todas</button>
+      @for (c of categorias(); track c) {
+        <button type="button"
+          [class]="claseCategoria(c)"
+          [class.filter-active]="categoria() === c"
+          (click)="categoria.set(c)">{{ c }}</button>
+      }
+    </div>
+
+    @if (productos.isLoading()) {
+      <div class="tienda-grid tienda-loading">
+        @for (n of [1, 2, 3, 4, 5, 6, 7, 8]; track n) {
+          <div class="tienda-skeleton">
+            <div></div><div></div><div></div><div></div>
+          </div>
+        }
+      </div>
+    } @else if (productos.error()) {
+      <div class="tienda-state tienda-state-error">
+        <p>No se pudieron cargar los productos.</p>
+        <button type="button" (click)="productos.reload()">Reintentar</button>
+      </div>
+    } @else if (filtrados().length === 0) {
+      <div class="tienda-empty">
+        <div class="tienda-empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <p>No encontramos productos</p>
+        <span>Prueba con otra búsqueda o categoría.</span>
+        <button type="button" (click)="limpiarFiltros()">Ver todos</button>
+      </div>
+    } @else {
+      <div class="tienda-grid">
+        @for (p of filtrados(); track p.id) {
+          <article class="tienda-product" [class.tienda-product-disabled]="p.stock === 0">
+            <div class="tienda-product-image">
+              @if (p.imagen_url) {
+                <img class="tienda-product-img"
+                  [src]="p.imagen_url"
+                  [alt]="p.nombre">
+              } @else {
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"
+                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                  <path d="m4 7.5 8 4.5 8-4.5M12 12v9"
+                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                </svg>
+              }
+            </div>
+
+            <div class="tienda-product-info">
+              <h6 [title]="p.nombre">{{ p.nombre }}</h6>
+              @if (p.descripcion) {
+                <p [title]="p.descripcion">{{ p.descripcion }}</p>
+              } @else {
+                <p>Sin descripcion disponible.</p>
+              }
+              <small>{{ p.stock }} unidad(es) disponibles</small>
+
+              <div class="tienda-product-footer">
+                <strong>{{ p.precio | currency: 'USD' }}</strong>
+                <button type="button"
+                  [disabled]="p.stock === 0"
+                  (click)="agregar(p)"
+                  [attr.aria-label]="p.stock === 0 ? p.nombre + ' agotado' : 'Agregar ' + p.nombre + ' al carrito'">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 4h2l2.4 10.2a1 1 0 001 .8h8.9a1 1 0 001-.8L20 8H6.2"
+                      fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M12 9v6M9 12h6"
+                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                  </svg>
+                  {{ p.stock === 0 ? 'Agotado' : 'Agregar' }}
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</div>

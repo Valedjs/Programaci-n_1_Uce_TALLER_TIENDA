@@ -1,0 +1,125 @@
+<div class="carrito-page w-full px-6 py-6 mx-auto">
+  <div class="carrito-card relative flex flex-col min-w-0 break-words">
+    <div class="carrito-header">
+      <div>
+        <h6>Tu carrito</h6>
+        <p>{{ carrito.cantidadTotal() }} producto(s) seleccionado(s)</p>
+      </div>
+
+      @if (!carrito.vacio()) {
+        <button type="button" class="btn-vaciar" (click)="vaciar()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Vaciar</span>
+        </button>
+      }
+    </div>
+
+    @if (carrito.vacio()) {
+      <div class="carrito-empty">
+        <div class="carrito-empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h2l2.4 10.2a1 1 0 001 .8h8.9a1 1 0 001-.8L20 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="9" cy="19" r="1.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <circle cx="17" cy="19" r="1.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          </svg>
+        </div>
+        <p>Tu carrito está vacío</p>
+        <span>Agrega productos desde la tienda para comprarlos.</span>
+        <a routerLink="/tienda">Ir a la tienda</a>
+      </div>
+    } @else {
+      <div class="carrito-layout">
+        <section class="carrito-products" aria-label="Productos del carrito">
+          @for (item of carrito.items(); track item.producto.id) {
+            <article class="carrito-item">
+              <div class="carrito-product">
+                <span class="carrito-product-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 7h12l-1 13H7L6 7zM9 7a3 3 0 016 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </span>
+                <div class="carrito-product-info">
+                  <strong [title]="item.producto.nombre">{{ item.producto.nombre }}</strong>
+                  <span>{{ item.producto.precio | currency: 'USD' }} c/u · {{ item.producto.categoria }}</span>
+                  @if (item.cantidad >= item.producto.stock) {
+                    <small>Máximo disponible</small>
+                  }
+                </div>
+              </div>
+
+              <div class="carrito-item-actions">
+                <div class="quantity-control" aria-label="Cantidad">
+                  <button type="button" (click)="restar(item)" [disabled]="item.cantidad <= 1" aria-label="Quitar una unidad">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+                  </button>
+                  <input #campo type="number" min="1" [max]="item.producto.stock"
+                    [value]="item.cantidad" (change)="escribirCantidad(item, campo)"
+                    [attr.aria-label]="'Cantidad de ' + item.producto.nombre">
+                  <button type="button" (click)="sumar(item)" aria-label="Agregar una unidad">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+                  </button>
+                </div>
+
+                <strong class="carrito-subtotal">{{ subtotal(item) | currency: 'USD' }}</strong>
+
+                <button type="button" class="btn-quitar" (click)="quitar(item)" aria-label="Quitar del carrito">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-2 6h10l-.7 9.1A2 2 0 0 1 14.3 20H9.7a2 2 0 0 1-2-1.9L7 9Z" fill="currentColor"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          }
+        </section>
+
+        <aside class="carrito-summary">
+          <div class="carrito-summary-header">
+            <p>Compra actual</p>
+            <h6>Resumen</h6>
+          </div>
+
+          <div class="carrito-summary-body">
+            <div class="summary-line">
+              <span>Productos ({{ carrito.cantidadTotal() }})</span>
+              <strong>{{ carrito.total() | currency: 'USD' }}</strong>
+            </div>
+
+            <div class="summary-total">
+              <span>Total</span>
+              <strong>{{ carrito.total() | currency: 'USD' }}</strong>
+            </div>
+
+            <button type="button" class="btn-confirmar" (click)="confirmarCompra()" [disabled]="confirmando()">
+              @if (confirmando()) {
+                <span class="confirm-spinner"></span>
+                Procesando compra...
+              } @else {
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
+                  <path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+                Confirmar compra
+              }
+            </button>
+
+            <a routerLink="/tienda" class="seguir-comprando">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Seguir comprando
+            </a>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- Aviso (toast) propio -->
+@if (aviso(); as a) {
+  <div role="status"
+    class="fixed bottom-5 right-5 z-50 rounded-lg px-4 py-3 text-sm font-medium text-white shadow-lg"
+    [style.background-color]="a.error ? '#dc2626' : '#059669'">
+    {{ a.texto }}
+  </div>
+}

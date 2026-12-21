@@ -1,0 +1,94 @@
+<div class="comprobante-page">
+  <div class="comprobante-toolbar">
+    <a routerLink="/mis_pedidos" class="comprobante-volver" aria-label="Volver a pedidos">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span>Volver</span>
+    </a>
+    <button type="button" class="comprobante-descargar" [disabled]="!pedido.value() || descargando()" (click)="descargar()">
+      @if (descargando()) {
+        <svg class="comprobante-spinner" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" opacity=".25"></circle>
+          <path d="M21 12a9 9 0 0 1-9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      }
+      <span>{{ descargando() ? 'Descargando...' : 'Descargar PDF' }}</span>
+    </button>
+  </div>
+
+  @if (pedido.isLoading()) {
+    <div class="comprobante-estado">Cargando comprobante...</div>
+  } @else if (pedido.error()) {
+    <div class="comprobante-estado">
+      <p>No se encontró el comprobante.</p>
+      <a routerLink="/mis_pedidos">Volver a mis pedidos</a>
+    </div>
+  } @else if (pedido.value(); as p) {
+    <article class="comprobante-imprimible">
+      <header class="comprobante-cabecera">
+        <div>
+          <h1>Comprobante de compra</h1>
+          <p>Tienda en línea</p>
+        </div>
+        <div class="comprobante-numero">
+          <span>N.º</span>
+          <strong>{{ numero() }}</strong>
+        </div>
+      </header>
+
+      <section class="comprobante-datos">
+        <div>
+          <span>Cliente</span>
+          <strong>{{ p.usuario_nombre }}</strong>
+          <small>{{ p.usuario_email }}</small>
+        </div>
+        <div>
+          <span>Fecha de emisión</span>
+          <strong>{{ p.creado_en | date: 'dd/MM/yyyy HH:mm' }}</strong>
+        </div>
+        <div>
+          <span>Estado</span>
+          <strong>{{ estados[p.estado].etiqueta }}</strong>
+        </div>
+      </section>
+
+      <table class="comprobante-tabla">
+        <thead>
+          <tr>
+            <th>Descripción</th>
+            <th class="num">Cant.</th>
+            <th class="num">P. unitario</th>
+            <th class="num">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of p.items; track item.producto_id) {
+            <tr>
+              <td>{{ item.nombre_producto }}</td>
+              <td class="num">{{ item.cantidad }}</td>
+              <td class="num">{{ item.precio_unitario | currency: 'USD' }}</td>
+              <td class="num">{{ item.subtotal | currency: 'USD' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      @if (desglose(); as d) {
+        <section class="comprobante-totales">
+          <div><span>Subtotal (sin IVA)</span><strong>{{ d.base | currency: 'USD' }}</strong></div>
+          <div><span>IVA {{ porcentajeIva }}%</span><strong>{{ d.iva | currency: 'USD' }}</strong></div>
+          <div class="comprobante-total"><span>Total</span><strong>{{ d.total | currency: 'USD' }}</strong></div>
+        </section>
+      }
+
+      <footer class="comprobante-pie">
+        Comprobante generado por el sistema. No tiene validez tributaria.
+      </footer>
+    </article>
+  }
+</div>

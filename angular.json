@@ -18,6 +18,14 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
+            "optimization": {
+              "scripts": true,
+              "styles": {
+                "minify": true,
+                "inlineCritical": false
+              },
+              "fonts": true
+            },
             "assets": [
               {
                 "glob": "**/*",
@@ -25,7 +33,11 @@
               }
             ],
             "styles": [
+              "public/assets/css/argon-dashboard-tailwind.min.css",
+              "public/assets/css/nucleo-icons.css",
+              "public/assets/css/nucleo-svg.css",
               "src/styles.css"
+
             ]
           },
           "configurations": {
@@ -38,8 +50,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "12kB",
+                  "maximumError": "16kB"
                 }
               ],
               "outputHashing": "all"

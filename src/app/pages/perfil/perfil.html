@@ -1,0 +1,48 @@
+<section class="profile-page" aria-label="Perfil del cliente">
+  @if (!auth.usuario()) {
+    <div class="profile-card profile-state">No hay una sesión activa.</div>
+  } @else {
+    <article class="profile-card">
+      <div class="profile-banner">
+        <a routerLink="/" class="profile-back" aria-label="Volver al inicio" title="Volver al inicio">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m14 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Inicio</span>
+        </a>
+      </div>
+      <div class="profile-content">
+        <span class="profile-avatar">
+          {{ auth.usuario()!.nombre.charAt(0).toUpperCase() }}{{ auth.usuario()!.apellido.charAt(0).toUpperCase() }}
+        </span>
+
+        <div class="profile-heading">
+          <div>
+            <p>{{ auth.usuario()!.rol }}</p>
+            <h6>{{ auth.usuario()!.nombre }} {{ auth.usuario()!.apellido }}</h6>
+          </div>
+          <a [routerLink]="['/usuarios', auth.usuario()!.id, 'editar']" class="profile-edit">Editar perfil</a>
+        </div>
+
+        <div class="profile-details">
+          <div>
+            <span>Correo electrónico</span>
+            <strong>{{ auth.usuario()!.email }}</strong>
+          </div>
+          <div>
+            <span>Edad</span>
+            <strong>{{ auth.usuario()!.edad }} años</strong>
+          </div>
+          <div>
+            <span>Rol</span>
+            <strong>{{ auth.usuario()!.rol }}</strong>
+          </div>
+          <div>
+            <span>ID de usuario</span>
+            <strong>#{{ auth.usuario()!.id }}</strong>
+          </div>
+        </div>
+      </div>
+    </article>
+  }
+</section>

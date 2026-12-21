@@ -1,0 +1,133 @@
+<div class="detalle-page">
+  <div class="detalle-heading">
+    <a routerLink="/productos" class="detalle-volver">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      Volver a productos
+    </a>
+    <div class="detalle-titulo">
+      <span class="detalle-kicker">Catálogo</span>
+      <h1>Detalle del producto</h1>
+      <p>Consulta la información registrada del producto.</p>
+    </div>
+  </div>
+
+  @if (producto.isLoading()) {
+    <div class="detalle-card detalle-state">
+      <svg class="detalle-spinner" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" opacity=".25"></circle>
+        <path d="M21 12a9 9 0 0 1-9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+      </svg>
+      Cargando producto...
+    </div>
+
+  } @else if (producto.error()) {
+    <div class="detalle-card detalle-state detalle-error">
+      <div class="detalle-state-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 8v5m0 3.5v.5M10.3 4.8l-7 12.1A2 2 0 0 0 5 20h14a2 2 0 0 0 1.7-3.1l-7-12.1a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+      <h2>Producto no encontrado</h2>
+      <p>Puede que haya sido eliminado o que la API no esté disponible.</p>
+    </div>
+
+  } @else if (producto.value(); as p) {
+    <article class="detalle-card">
+      @if (p.imagen_url) {
+        <img class="detalle-imagen" [src]="p.imagen_url" [alt]="p.nombre">
+      }
+
+      <section class="detalle-section">
+        <div class="detalle-section-heading">
+          <div class="detalle-section-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+              <path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+            </svg>
+          </div>
+          <div>
+            <h2>Información básica</h2>
+            <p>Datos principales del producto.</p>
+          </div>
+        </div>
+        <div class="detalle-basic">
+          <div class="detalle-field">
+            <label>Nombre</label>
+            <div class="detalle-value">{{ p.nombre }}</div>
+          </div>
+          <div class="detalle-field">
+            <label>Categoría</label>
+            <div class="detalle-value">
+              <span class="detalle-categoria">{{ p.categoria }}</span>
+            </div>
+          </div>
+          <div class="detalle-field">
+            <label>ID</label>
+            <div class="detalle-value detalle-id">#{{ p.id }}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="detalle-section">
+        <div class="detalle-section-heading">
+          <div class="detalle-section-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v14H4V5Zm4 3h8M8 12h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div>
+            <h2>Inventario</h2>
+            <p>Precio y disponibilidad registrada.</p>
+          </div>
+        </div>
+        <div class="detalle-metrics">
+          <div class="detalle-metric detalle-metric-precio">
+            <span class="detalle-metric-label">Precio</span>
+            <strong>{{ p.precio | currency: 'USD' }}</strong>
+          </div>
+          <div class="detalle-metric detalle-metric-stock" [class.stock-bajo]="p.stock <= 5">
+            <span class="detalle-metric-label">Stock</span>
+            <strong>{{ p.stock }} <small>unidades</small></strong>
+            @if (p.stock <= 5) {
+              <span class="detalle-alerta">Stock bajo</span>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="detalle-section">
+        <div class="detalle-section-heading">
+          <div class="detalle-section-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4h14v16H5V4Zm3 4h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div>
+            <h2>Descripción</h2>
+            <p>Información adicional del producto.</p>
+          </div>
+        </div>
+        <div class="detalle-description">
+          @if (p.descripcion) {
+            <p>{{ p.descripcion }}</p>
+          } @else {
+            <p class="detalle-vacio">Sin descripción.</p>
+          }
+        </div>
+      </section>
+
+      <div class="detalle-actions">
+        <a routerLink="/productos" class="detalle-cancelar">Cerrar</a>
+        <a [routerLink]="['/productos', p.id, 'editar']" class="detalle-editar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="m13.5 6.5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          Editar producto
+        </a>
+      </div>
+    </article>
+  }
+</div>

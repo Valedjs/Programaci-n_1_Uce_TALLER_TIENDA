@@ -1,0 +1,202 @@
+<div class="productos-page w-full px-6 py-6 mx-auto">
+  <div class="productos-card relative flex flex-col min-w-0 break-words bg-white border-0 border-solid shadow-xl rounded-2xl bg-clip-border">
+
+    <!-- Encabezado -->
+    <div class="productos-header">
+      <div>
+        <h6>Productos</h6>
+        <p>{{ productosFiltrados().length }} productos registrados</p>
+      </div>
+      <a routerLink="/productos/nuevo" class="btn-nuevo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5a1 1 0 1 1 2 0v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5Z" fill="currentColor"></path>
+        </svg>
+        <span>Nuevo producto</span>
+      </a>
+    </div>
+
+    <!-- Estados: cargando / error / vacío / tabla -->
+    @if (productos.isLoading()) {
+      <div class="flex items-center gap-2 p-6 text-sm">
+        <i class="fas fa-spinner fa-spin"></i> Cargando productos...
+      </div>
+    } @else if (productos.error()) {
+      <div class="flex items-center gap-2 p-6 text-sm text-red-600">
+        <i class="fas fa-exclamation-triangle"></i> No se pudieron cargar los productos. ¿Está encendida la API?
+      </div>
+    } @else if (productosFiltrados().length === 0) {
+      <div class="p-6 text-center text-sm">
+        <i class="ni ni-box-2 text-3xl"></i>
+        <p class="mt-2 mb-0">Todavía no hay productos.</p>
+      </div>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="productos-table items-center w-full align-top border-collapse">
+          <thead class="align-bottom">
+            <tr>
+              <th class="productos-th"><span class="th-burbuja th-id">ID</span></th>
+              <th class="productos-th"><span class="th-burbuja th-nombre">Nombre</span></th>
+              <th class="productos-th"><span class="th-burbuja th-categoria">Categoría</span></th>
+              <th class="productos-th productos-numero"><span class="th-burbuja th-precio">Precio</span></th>
+              <th class="productos-th productos-numero"><span class="th-burbuja th-stock">Stock</span></th>
+              <th class="productos-th text-right"><span class="th-burbuja th-acciones">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of productosPagina(); track p.id) {
+              <tr>
+                <td class="productos-id productos-celda align-middle border-b whitespace-nowrap">
+                  <span class="text-xs font-semibold leading-tight text-slate-400">{{ p.id }}</span>
+                </td>
+                <td class="productos-celda align-middle border-b">
+                  <h6 class="mb-0 text-sm leading-normal text-slate-700">{{ p.nombre }}</h6>
+                  @if (p.descripcion) {
+                    <p class="mb-0 text-xs leading-tight text-slate-400">{{ p.descripcion }}</p>
+                  }
+                </td>
+                <td class="productos-celda align-middle border-b whitespace-nowrap">
+                  <span class="categoria-badge">{{ p.categoria }}</span>
+                </td>
+                <td class="productos-celda productos-numero align-middle border-b whitespace-nowrap">
+                  <span class="text-sm font-semibold leading-tight text-slate-700">{{ p.precio | currency: 'USD' }}</span>
+                </td>
+                <td class="productos-celda productos-numero align-middle border-b whitespace-nowrap"
+                    [class.text-red-600]="p.stock <= 5"
+                    [class.font-bold]="p.stock <= 5">
+                  <span class="text-sm">{{ p.stock }}</span>
+                </td>
+                <td class="productos-celda text-right align-middle border-b whitespace-nowrap">
+                  <div class="acciones-producto">
+                    <a [routerLink]="['/productos', p.id, 'ver']"
+                      [attr.aria-label]="'Ver detalle de ' + p.nombre"
+                      [attr.title]="'Ver ' + p.nombre"
+                      class="btn-ver">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2.8 12s3.3-5.2 9.2-5.2 9.2 5.2 9.2 5.2-3.3 5.2-9.2 5.2S2.8 12 2.8 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                        <circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+                      </svg>
+                    </a>
+                    <a [routerLink]="['/productos', p.id, 'editar']"
+                      [attr.aria-label]="'Editar ' + p.nombre"
+                      [attr.title]="'Editar ' + p.nombre"
+                      class="btn-editar">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                        <path d="m13.5 6.5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                      </svg>
+                    </a>
+                    <button type="button" (click)="eliminar(p)"
+                      [disabled]="eliminandoId() === p.id"
+                      [attr.aria-label]="'Eliminar ' + p.nombre"
+                      [attr.title]="'Eliminar ' + p.nombre"
+                      class="btn-eliminar">
+                      @if (eliminandoId() === p.id) {
+                        <svg class="btn-eliminar-spinner" viewBox="0 0 24 24" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" opacity=".25"></circle>
+                          <path d="M21 12a9 9 0 0 1-9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                        </svg>
+                      } @else {
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-2 6h10l-.7 9.1A2 2 0 0 1 14.3 20H9.7a2 2 0 0 1-2-1.9L7 9Zm3 2v6h2v-6h-2Zm4 0v6h2v-6h-2Z" fill="currentColor"></path>
+                        </svg>
+                      }
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  @if (!productos.isLoading() && !productos.error()) {
+    <nav class="table-pagination" aria-label="Paginacion de productos">
+      <span class="pagination-range">{{ rangoProductos() }}</span>
+      <div class="pagination-controls">
+        <button type="button" [disabled]="pagina() === 1" (click)="cambiarPagina(pagina() - 1)" aria-label="Pagina anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        @for (numero of paginas(); track numero) {
+          <button type="button"
+            [class.pagination-active]="pagina() === numero"
+            [attr.aria-current]="pagina() === numero ? 'page' : null"
+            (click)="cambiarPagina(numero)">
+            {{ numero }}
+          </button>
+        }
+        <button type="button" [disabled]="pagina() === totalPaginas()" (click)="cambiarPagina(pagina() + 1)" aria-label="Pagina siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  }
+
+  @if (!productos.isLoading() && !productos.error() && productosFiltrados().length > 0) {
+    <section class="analytics-section" aria-label="Resumen de productos">
+      <div class="analytics-metrics">
+        <article class="metric-card metric-blue">
+          <span class="metric-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+            </svg>
+          </span>
+          <div>
+            <span>Productos registrados</span>
+            <strong>{{ productosFiltrados().length }}</strong>
+          </div>
+        </article>
+
+        <article class="metric-card metric-violet">
+          <span class="metric-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16v10H4zM8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <div>
+            <span>Unidades en stock</span>
+            <strong>{{ totalStock() }}</strong>
+          </div>
+        </article>
+
+        <article class="metric-card metric-green">
+          <span class="metric-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="m8.5 12 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <div>
+            <span>Categorias</span>
+            <strong>{{ categorias().length }}</strong>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="analytics-charts">
+        <article class="analytics-chart analytics-chart-wide">
+          <div class="analytics-chart-header">
+            <div>
+              <p>Distribucion</p>
+              <h6>Productos por categoria</h6>
+            </div>
+            <span>Principales categorias</span>
+          </div>
+
+          <div class="template-line-chart" role="img" aria-label="Grafico lineal de productos por categoria">
+            <canvas #categoryChart></canvas>
+          </div>
+        </article>
+
+
+      </div>
+    </section>
+  }
+
+</div>

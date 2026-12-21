@@ -1,0 +1,293 @@
+<div class="usuarios-page w-full px-6 py-6 mx-auto">
+  <div class="usuarios-card relative flex flex-col min-w-0 break-words bg-white border-0 border-solid shadow-xl rounded-2xl bg-clip-border">
+
+    <!-- Encabezado -->
+    <div class="usuarios-header">
+      <div>
+        <h6>Usuarios</h6>
+        <p>
+          {{ usuariosFiltrados().length }} usuarios registrados
+        </p>
+      </div>
+
+      <a routerLink="/usuarios/nuevo" class="btn-nuevo-usuario">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="M3.5 19c.7-3.3 2.5-5 5.5-5s4.8 1.7 5.5 5M18 8v6m-3-3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span>Nuevo usuario</span>
+      </a>
+    </div>
+
+    @if (!usuarios.isLoading() && !usuarios.error() && usuariosFiltrados().length > 0) {
+      <section class="usuarios-billing" aria-label="Resumen de usuarios">
+        <div class="billing-metrics">
+          <article class="billing-card billing-card-registered">
+            <div class="billing-card-heading">
+              <span class="billing-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+                  <path d="M3.5 19c.7-3.3 2.5-5 5.5-5s4.8 1.7 5.5 5M15 7.5a2.5 2.5 0 0 1 0 5M16.5 14.5c2.2.4 3.5 1.9 4 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="billing-period">Registrados</span>
+            </div>
+            <strong>{{ usuariosFiltrados().length }}</strong>
+            <p>Usuarios activos</p>
+          </article>
+
+          <article class="billing-card billing-card-admin">
+            <div class="billing-card-heading">
+              <span class="billing-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l7 3v5c0 4.4-2.8 8-7 10-4.2-2-7-5.6-7-10V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                  <path d="M9.5 12l1.7 1.7 3.5-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="billing-period">Administradores</span>
+            </div>
+            <strong>{{ administradores() }}</strong>
+            <p>Cuenta privilegiada</p>
+          </article>
+
+          <article class="billing-card billing-card-user">
+            <div class="billing-card-heading">
+              <span class="billing-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+                  <path d="M5.5 19c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="billing-period">Clientes</span>
+            </div>
+            <strong>{{ usuariosNormales() }}</strong>
+            <p>Cuenta estándar</p>
+          </article>
+        </div>
+
+        <div class="billing-layout">
+          <article class="billing-panel billing-accounts">
+            <div class="billing-panel-header">
+              <div>
+                <p>Resumen de cuentas</p>
+                <h6>Información de usuarios</h6>
+              </div>
+              <span>{{ edadPromedio() }} años promedio</span>
+            </div>
+
+            <div class="billing-account-list">
+              @for (usuario of usuariosFiltrados().slice(0, 4); track usuario.id; let i = $index) {
+                <div class="billing-account-row">
+                  <span class="billing-account-avatar" [class.billing-account-avatar-violet]="i % 2 === 1">
+                    {{ usuario.nombre.charAt(0).toUpperCase() }}{{ usuario.apellido.charAt(0).toUpperCase() }}
+                  </span>
+                  <div class="billing-account-name">
+                    <strong>{{ usuario.nombre }} {{ usuario.apellido }}</strong>
+                    <span>{{ usuario.email }}</span>
+                  </div>
+                  <span class="billing-account-role"
+                    [class.billing-account-role-admin]="usuario.rol_id === 1"
+                    [class.billing-account-role-user]="usuario.rol_id === 2">
+                    @if (usuario.rol_id === 1) {
+                      Administrador
+                    } @else if (usuario.rol_id === 2) {
+                      Cliente
+                    } @else {
+                      Rol #{{ usuario.rol_id }}
+                    }
+                  </span>
+                  <a [routerLink]="['/usuarios', usuario.id, 'editar']" class="billing-account-edit">Editar</a>
+                </div>
+              }
+            </div>
+          </article>
+
+          <article class="billing-panel billing-summary">
+            <div class="billing-panel-header">
+              <div>
+                <p>Estado general</p>
+                <h6>Resumen</h6>
+              </div>
+            </div>
+
+            <div class="billing-summary-list">
+              <div>
+                <span class="summary-dot summary-dot-blue"></span>
+                <div>
+                  <strong>Administradores</strong>
+                  <span>{{ administradores() }} cuentas</span>
+                </div>
+                <b>{{ usuariosFiltrados().length ? ((administradores() / usuariosFiltrados().length) * 100).toFixed(0) : 0 }}%</b>
+              </div>
+              <div>
+                <span class="summary-dot summary-dot-green"></span>
+                <div>
+                  <strong>Clientes</strong>
+                  <span>{{ usuariosNormales() }} cuentas</span>
+                </div>
+                <b>{{ usuariosFiltrados().length ? ((usuariosNormales() / usuariosFiltrados().length) * 100).toFixed(0) : 0 }}%</b>
+              </div>
+              <div>
+                <span class="summary-dot summary-dot-pink"></span>
+                <div>
+                  <strong>Edad promedio</strong>
+                  <span>Usuarios registrados</span>
+                </div>
+                <b>{{ edadPromedio() }} años</b>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    }
+
+    <!-- Estados: cargando / error / tabla -->
+    @if (usuarios.isLoading()) {
+      <div class="flex items-center gap-2 p-6 text-sm">
+        <i class="fas fa-spinner fa-spin"></i> Cargando usuarios...
+      </div>
+    } @else if (usuarios.error()) {
+      <div class="flex items-center gap-2 p-6 text-sm text-red-600">
+        <i class="fas fa-exclamation-triangle"></i> No se pudieron cargar los usuarios.
+      </div>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="usuarios-table items-center w-full align-top border-collapse">
+          <thead class="align-bottom">
+            <tr>
+              <th class="usuarios-th"><span class="th-burbuja th-id">ID</span></th>
+              <th class="usuarios-th"><span class="th-burbuja th-nombre">Nombre</span></th>
+              <th class="usuarios-th"><span class="th-burbuja th-apellido">Apellido</span></th>
+              <th class="usuarios-th"><span class="th-burbuja th-edad">Edad</span></th>
+              <th class="usuarios-th"><span class="th-burbuja th-correo">Correo electrónico</span></th>
+              <th class="usuarios-th"><span class="th-burbuja th-rol">Rol</span></th>
+              <th class="usuarios-th text-right"><span class="th-burbuja th-acciones">Acciones</span></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (usuario of usuariosPagina(); track usuario.id) {
+              <tr>
+                <!-- ID -->
+                <td class="usuarios-celda usuarios-id align-middle border-b whitespace-nowrap">
+                  <span>#{{ usuario.id }}</span>
+                </td>
+
+                <!-- Nombre -->
+                <td class="usuarios-celda align-middle border-b whitespace-nowrap">
+                  <div class="flex items-center">
+                    <div class="usuario-avatar">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+                        <path d="M5.5 19c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                      </svg>
+                    </div>
+                    <h6 class="mb-0 text-sm leading-normal text-slate-700">{{ usuario.nombre }}</h6>
+                  </div>
+                </td>
+
+                <!-- Apellido -->
+                <td class="usuarios-celda align-middle border-b whitespace-nowrap">
+                  <span class="text-sm text-slate-700">{{ usuario.apellido }}</span>
+                </td>
+
+                <!-- Edad -->
+                <td class="usuarios-celda align-middle border-b whitespace-nowrap">
+                  <span class="text-sm text-slate-700">{{ usuario.edad }} años</span>
+                </td>
+
+                <!-- Correo -->
+                <td class="usuarios-celda align-middle border-b whitespace-nowrap">
+                  <span class="text-sm text-slate-400">{{ usuario.email }}</span>
+                </td>
+
+                <!-- Rol -->
+                <td class="usuarios-celda align-middle border-b whitespace-nowrap">
+                  <span class="usuario-rol"
+                    [class.usuario-rol-admin]="usuario.rol_id === 1"
+                    [class.usuario-rol-user]="usuario.rol_id === 2">
+                    @if (usuario.rol_id === 1) {
+                      Administrador
+                    } @else if (usuario.rol_id === 2) {
+                      Usuario
+                    } @else {
+                      Rol #{{ usuario.rol_id }}
+                    }
+                  </span>
+                </td>
+
+                <!-- Acciones -->
+                <td class="usuarios-celda text-right align-middle border-b whitespace-nowrap">
+                  <div class="acciones-usuario">
+
+                    <!-- Editar -->
+                    <button type="button" class="btn-accion btn-editar"
+                      [routerLink]="['/usuarios', usuario.id, 'editar']"
+                      title="Editar usuario"
+                      [attr.aria-label]="'Editar ' + usuario.nombre">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                        <path d="m13.5 6.5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                      </svg>
+                    </button>
+
+                    <!-- Eliminar -->
+                    <button type="button" class="btn-accion btn-eliminar"
+                      (click)="eliminar(usuario)"
+                      [disabled]="eliminandoId() !== null"
+                      [title]="eliminandoId() === usuario.id ? 'Eliminando...' : 'Eliminar usuario'"
+                      [attr.aria-label]="'Eliminar ' + usuario.nombre">
+                      @if (eliminandoId() === usuario.id) {
+                        <svg class="btn-spinner" viewBox="0 0 24 24" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" opacity=".25"></circle>
+                          <path d="M21 12a9 9 0 0 1-9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                        </svg>
+                      } @else {
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-2 6h10l-.7 9.1A2 2 0 0 1 14.3 20H9.7a2 2 0 0 1-2-1.9L7 9Zm3 2v6h2v-6h-2Zm4 0v6h2v-6h-2Z" fill="currentColor"></path>
+                        </svg>
+                      }
+                    </button>
+
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="p-6 text-sm text-center">
+                  No hay usuarios registrados.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  @if (!usuarios.isLoading() && !usuarios.error()) {
+    <nav class="table-pagination" aria-label="Paginacion de usuarios">
+      <span class="pagination-range">{{ rangoUsuarios() }}</span>
+      <div class="pagination-controls">
+        <button type="button" [disabled]="pagina() === 1" (click)="cambiarPagina(pagina() - 1)" aria-label="Pagina anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        @for (numero of paginas(); track numero) {
+          <button type="button"
+            [class.pagination-active]="pagina() === numero"
+            [attr.aria-current]="pagina() === numero ? 'page' : null"
+            (click)="cambiarPagina(numero)">
+            {{ numero }}
+          </button>
+        }
+        <button type="button" [disabled]="pagina() === totalPaginas()" (click)="cambiarPagina(pagina() + 1)" aria-label="Pagina siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  }
+</div>

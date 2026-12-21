@@ -1,3 +1,1038 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
 
-@import 'tailwindcss';
+:root {
+  --theme-primary: #7d90e8;
+  --theme-primary-soft: #eef3ff;
+  --theme-secondary: #9d75c1;
+  --theme-secondary-soft: #f3effa;
+  --theme-background: #f8f9fa;
+  --theme-accent: #5e72e4;
+  --theme-gradient: linear-gradient(310deg, #7d90e8 0%, #9d75c1 100%);
+}
+
+body {
+  background: var(--theme-background);
+  transition: background-color 0.25s ease;
+}
+
+:root.theme-dark {
+  --theme-background: #0f172a;
+  --theme-primary: #2563eb;
+  --theme-primary-soft: #172033;
+  --theme-secondary: #475569;
+  --theme-accent: #60a5fa;
+  --theme-gradient: linear-gradient(180deg, #1e293b 0%, #1e293b 100%);
+  color-scheme: dark;
+}
+
+:root.theme-dark {
+  --dark-blue: #2563eb;
+  --dark-indigo: #6366f1;
+  --dark-violet: #9333ea;
+  --dark-pink: #db2777;
+  --dark-green: #16a34a;
+  --dark-red: #dc2626;
+  --dark-gray: #1f2937;
+}
+
+:root.theme-dark body,
+:root.theme-dark :host {
+  background: #0b1220;
+}
+
+:root.theme-dark,
+:root.theme-dark body,
+:root.theme-dark app-root,
+:root.theme-dark .layout-shell,
+:root.theme-dark .layout-main,
+:root.theme-dark .inicio-page,
+:root.theme-dark .usuarios-page,
+:root.theme-dark .productos-page,
+:root.theme-dark .usuario-form-page,
+:root.theme-dark .producto-form-page,
+:root.theme-dark .profile-page {
+  min-height: 100vh;
+  background: #0b1220;
+}
+
+:root.theme-dark .topbar,
+:root.theme-dark .sidebar,
+:root.theme-dark .productos-card,
+:root.theme-dark .usuarios-card,
+:root.theme-dark .analytics-chart,
+:root.theme-dark .metric-card,
+:root.theme-dark .billing-card,
+:root.theme-dark .billing-panel,
+:root.theme-dark .producto-form-card,
+:root.theme-dark .usuario-form-card,
+:root.theme-dark .welcome-card,
+:root.theme-dark .quick-card,
+:root.theme-dark .profile-card {
+  border-color: #24324a;
+  background: #172033;
+  color: #f1f5f9;
+  box-shadow: none;
+}
+
+:root.theme-dark .detalle-page,
+:root.theme-dark .detalle-heading,
+:root.theme-dark .detalle-card,
+:root.theme-dark .detalle-section,
+:root.theme-dark .detalle-actions,
+:root.theme-dark .detalle-value,
+:root.theme-dark .detalle-metric,
+:root.theme-dark .detalle-description {
+  border-color: #334155 !important;
+  background: #172033 !important;
+  color: #f1f5f9 !important;
+  box-shadow: none !important;
+}
+
+:root.theme-dark .detalle-card {
+  border: 1px solid #334155 !important;
+}
+
+:root.theme-dark .detalle-section-icon,
+:root.theme-dark .detalle-state-icon {
+  border: 1px solid #2563eb !important;
+  color: #eff6ff !important;
+  background: #1d4ed8 !important;
+  box-shadow: none !important;
+}
+
+:root.theme-dark .detalle-titulo h1,
+:root.theme-dark .detalle-section-heading h2,
+:root.theme-dark .detalle-field label,
+:root.theme-dark .detalle-metric strong,
+:root.theme-dark .detalle-description p {
+  color: #f1f5f9 !important;
+}
+
+:root.theme-dark .detalle-titulo p,
+:root.theme-dark .detalle-section-heading p,
+:root.theme-dark .detalle-id,
+:root.theme-dark .detalle-metric-label,
+:root.theme-dark .detalle-vacio,
+:root.theme-dark .detalle-volver {
+  color: #b2b6c5 !important;
+}
+
+:root.theme-dark .detalle-categoria {
+  border-color: #2563eb !important;
+  color: #bfdbfe !important;
+  background: #1e3a5f !important;
+}
+
+:root.theme-dark .detalle-metric-precio,
+:root.theme-dark .detalle-metric-stock {
+  border-color: #334155 !important;
+  background: #111827 !important;
+}
+
+:root.theme-dark .productos-card,
+:root.theme-dark .usuarios-card {
+  border: 1px solid #334155;
+  background: #172033;
+}
+
+:root.theme-dark .productos-card *,
+:root.theme-dark .usuarios-card * {
+  border-color: #334155;
+}
+
+:root.theme-dark .productos-card .productos-header,
+:root.theme-dark .usuarios-card .usuarios-header,
+:root.theme-dark .productos-card .overflow-x-auto,
+:root.theme-dark .usuarios-card .overflow-x-auto,
+:root.theme-dark .productos-card table,
+:root.theme-dark .usuarios-card table,
+:root.theme-dark .productos-card tbody,
+:root.theme-dark .usuarios-card tbody,
+:root.theme-dark .productos-card tr,
+:root.theme-dark .usuarios-card tr,
+:root.theme-dark .productos-card td,
+:root.theme-dark .usuarios-card td,
+:root.theme-dark .productos-card th,
+:root.theme-dark .usuarios-card th {
+  background: #172033;
+}
+
+:root.theme-dark .bg-white,
+:root.theme-dark [class*="bg-white"] {
+  background-color: #172033;
+}
+
+:root.theme-dark .inicio-page,
+:root.theme-dark .welcome-card,
+:root.theme-dark .quick-card,
+:root.theme-dark .dashboard-card {
+  border-color: #263449;
+  background: #172033;
+}
+
+:root.theme-dark .quick-grid,
+:root.theme-dark .dashboard-metrics {
+  background: transparent;
+}
+
+:root.theme-dark .productos-th,
+:root.theme-dark .usuarios-th {
+  background: #111827;
+  border-bottom: 1px solid #334155;
+}
+
+:root.theme-dark .productos-celda,
+:root.theme-dark .usuarios-celda {
+  background: #172033;
+  border-bottom: 1px solid #334155;
+  color: #e5e7eb;
+}
+
+:root.theme-dark .productos-header,
+:root.theme-dark .usuarios-header,
+:root.theme-dark .form-actions,
+:root.theme-dark .billing-panel,
+:root.theme-dark .usuarios-billing {
+  border-color: #263246;
+  background: #111827;
+}
+
+:root.theme-dark h1,
+:root.theme-dark h2,
+:root.theme-dark h6,
+:root.theme-dark strong,
+:root.theme-dark .topbar h1,
+:root.theme-dark .sidebar-brand,
+:root.theme-dark .sidebar-link {
+  color: #eef0f7;
+}
+
+:root.theme-dark p,
+:root.theme-dark small,
+:root.theme-dark span,
+:root.theme-dark label,
+:root.theme-dark .breadcrumb,
+:root.theme-dark .usuarios-header p,
+:root.theme-dark .productos-header p {
+  color: #b2b6c5;
+}
+
+:root.theme-dark .search-box,
+:root.theme-dark .account-button,
+:root.theme-dark .theme-toggle,
+:root.theme-dark .account-dropdown,
+:root.theme-dark .theme-popover,
+:root.theme-dark .billing-summary-list,
+:root.theme-dark .billing-account-list,
+:root.theme-dark .category-side-list,
+:root.theme-dark .template-line-chart,
+:root.theme-dark .category-donut-layout,
+:root.theme-dark .form-field input,
+:root.theme-dark .form-field textarea,
+:root.theme-dark .form-field select {
+  border-color: #303342;
+  background: #252835;
+  color: #eef0f7;
+}
+
+:root.theme-dark .productos-th,
+:root.theme-dark .usuarios-th,
+:root.theme-dark .th-burbuja,
+:root.theme-dark .category-donut-base,
+:root.theme-dark .metric-card,
+:root.theme-dark .billing-card,
+:root.theme-dark .billing-panel,
+:root.theme-dark .category-side-row,
+:root.theme-dark .billing-account-row,
+:root.theme-dark .billing-summary-list > div {
+  border-color: #263246;
+  background: #172033;
+}
+
+:root.theme-dark .productos-celda,
+:root.theme-dark .usuarios-celda {
+  border-color: #263246;
+  color: #e5e7eb;
+  background: #111827;
+}
+
+:root.theme-dark .productos-card tbody tr:hover,
+:root.theme-dark .usuarios-table tbody tr:hover,
+:root.theme-dark .sidebar-link:hover,
+:root.theme-dark .sidebar-link.active,
+:root.theme-dark .account-dropdown button:hover,
+:root.theme-dark .account-dropdown button.selected {
+  background: #1e293b;
+}
+
+:root.theme-dark .layout-background,
+:root.theme-dark .profile-banner {
+  display: none;
+}
+
+:root.theme-dark .layout-shell {
+  background: #0f172a;
+}
+
+:root.theme-dark .layout-main {
+  background: #0f172a;
+}
+
+:root.theme-dark .topbar {
+  background: #172033;
+  box-shadow: none;
+}
+
+:root.theme-dark .categoria-badge,
+:root.theme-dark .usuario-rol,
+:root.theme-dark .usuario-avatar,
+:root.theme-dark .section-icon,
+:root.theme-dark .billing-icon,
+:root.theme-dark .dropdown-icon-admin,
+:root.theme-dark .dropdown-icon-client,
+:root.theme-dark .metric-icon {
+  border-color: #3b82f6;
+  color: #eff6ff;
+  background: #1d4ed8;
+}
+
+:root.theme-dark .usuario-rol-admin,
+:root.theme-dark .billing-account-role-admin {
+  border-color: #9333ea;
+  color: #fff;
+  background: #7e22ce;
+}
+
+:root.theme-dark .usuario-rol-user,
+:root.theme-dark .billing-account-role-user {
+  border-color: #16a34a;
+  color: #fff;
+  background: #15803d;
+}
+
+:root.theme-dark .btn-ver,
+:root.theme-dark .btn-editar,
+:root.theme-dark .btn-eliminar,
+:root.theme-dark .btn-accion,
+:root.theme-dark .billing-account-edit,
+:root.theme-dark .btn-cancelar,
+:root.theme-dark .profile-edit {
+  border-color: #3a3d4e;
+  color: #dfe3ee;
+  background: #282b38;
+  box-shadow: none;
+}
+
+:root.theme-dark .search-box input,
+:root.theme-dark .search-box input::placeholder,
+:root.theme-dark .form-field input::placeholder,
+:root.theme-dark .form-field textarea::placeholder {
+  color: #9da3b5;
+}
+
+:root.theme-dark .layout-background,
+:root.theme-dark .profile-banner {
+  display: none;
+}
+
+:root.theme-dark .profile-avatar,
+:root.theme-dark .billing-account-avatar {
+  border-color: #263246;
+  color: #93c5fd;
+  background: #1e293b;
+}
+
+:root.theme-dark .profile-details div,
+:root.theme-dark .category-total-grid div,
+:root.theme-dark .metric-card div,
+:root.theme-dark .dashboard-card,
+:root.theme-dark .quick-card {
+  border-color: #263246;
+  background: #172033;
+}
+
+:root.theme-dark .producto-form-card,
+:root.theme-dark .usuario-form-card,
+:root.theme-dark .form-section,
+:root.theme-dark .form-actions,
+:root.theme-dark .form-field,
+:root.theme-dark .form-field input,
+:root.theme-dark .form-field textarea,
+:root.theme-dark .form-field select,
+:root.theme-dark .input-prefix > span,
+:root.theme-dark .btn-cancelar,
+:root.theme-dark .usuario-form-loading,
+:root.theme-dark .product-form-loading {
+  border-color: #334155;
+  background: #172033;
+  color: #f1f5f9;
+}
+
+:root.theme-dark .form-field input,
+:root.theme-dark .form-field textarea,
+:root.theme-dark .form-field select {
+  border: 1px solid #334155;
+  background: #111827;
+  color: #f8fafc;
+}
+
+:root.theme-dark .input-prefix > span {
+  background: #1e293b;
+  color: #93c5fd;
+}
+
+:root.theme-dark .form-field input::placeholder,
+:root.theme-dark .form-field textarea::placeholder {
+  color: #94a3b8;
+}
+
+:root.theme-dark .template-chart-grid line {
+  stroke: #303342;
+}
+
+:root.theme-dark .template-chart-label {
+  fill: #b2b6c5;
+}
+
+:root.theme-dark .category-side-dot,
+:root.theme-dark .summary-dot,
+:root.theme-dark .category-color {
+  filter: none;
+}
+
+:root.theme-dark .btn-nuevo,
+:root.theme-dark .btn-nuevo-usuario,
+:root.theme-dark .btn-guardar {
+  background: linear-gradient(310deg, #1d4ed8 0%, #2563eb 100%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+:root.theme-dark .sidebar-icon,
+:root.theme-dark .dashboard-icon,
+:root.theme-dark .metric-icon,
+:root.theme-dark .billing-icon,
+:root.theme-dark .section-icon,
+:root.theme-dark .account-avatar,
+:root.theme-dark .usuario-avatar,
+:root.theme-dark .profile-avatar,
+:root.theme-dark .billing-account-avatar {
+  border: 1px solid #2563eb;
+  color: #eff6ff;
+  background: #1d4ed8;
+  box-shadow: none;
+}
+
+:root.theme-dark .dashboard-icon-blue {
+  border: 1px solid #2563eb !important;
+  background: #2563eb !important;
+  color: #fff !important;
+}
+
+:root.theme-dark .dashboard-icon-violet {
+  border: 1px solid #9333ea !important;
+  background: #9333ea !important;
+  color: #fff !important;
+}
+
+:root.theme-dark .dashboard-icon-green {
+  border: 1px solid #16a34a !important;
+  background: #16a34a !important;
+  color: #fff !important;
+}
+
+:root.theme-dark .dashboard-icon-pink {
+  border: 1px solid #db2777 !important;
+  background: #db2777 !important;
+  color: #fff !important;
+}
+
+:root.theme-dark .dashboard-icon svg,
+:root.theme-dark .dashboard-icon svg * {
+  stroke: #fff !important;
+  stroke-width: 2 !important;
+  fill: none !important;
+  color: #fff !important;
+}
+
+:root.theme-dark .quick-card-products .quick-icon {
+  border: 1px solid #2563eb !important;
+  background: #2563eb !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+:root.theme-dark .quick-card-users .quick-icon {
+  border: 1px solid #16a34a !important;
+  background: #16a34a !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+:root.theme-dark .dashboard-icon svg,
+:root.theme-dark .quick-icon svg,
+:root.theme-dark .metric-icon svg,
+:root.theme-dark .sidebar-icon svg,
+:root.theme-dark .account-avatar svg,
+:root.theme-dark .billing-icon svg {
+  stroke: #fff;
+  color: #fff;
+}
+
+:root.theme-dark .sidebar-icon-violet,
+:root.theme-dark .billing-card-admin .billing-icon,
+:root.theme-dark .metric-violet .metric-icon,
+:root.theme-dark .dashboard-icon-violet {
+  border-color: #9333ea;
+  background: #7e22ce;
+  color: #faf5ff;
+}
+
+:root.theme-dark .sidebar-icon-pink,
+:root.theme-dark .metric-orange .metric-icon,
+:root.theme-dark .dashboard-icon-pink,
+:root.theme-dark .billing-card-user .billing-icon {
+  border-color: #db2777;
+  background: #be185d;
+  color: #fff1f2;
+}
+
+:root.theme-dark .sidebar-icon-green,
+:root.theme-dark .metric-green .metric-icon,
+:root.theme-dark .dashboard-icon-green {
+  border-color: #16a34a;
+  background: #15803d;
+  color: #f0fdf4;
+}
+
+:root.theme-dark .btn-ver {
+  border-color: #16a34a;
+  color: #86efac;
+  background: #14532d;
+}
+
+:root.theme-dark .btn-editar,
+:root.theme-dark .billing-account-edit {
+  border-color: #db2777;
+  color: #f9a8d4;
+  background: #831843;
+}
+
+:root.theme-dark .btn-eliminar {
+  border-color: #9333ea;
+  color: #d8b4fe;
+  background: #581c87;
+}
+
+:root.theme-dark .th-nombre {
+  border-color: #2563eb;
+  color: #bfdbfe;
+  background: #1e3a5f;
+}
+
+:root.theme-dark .th-apellido,
+:root.theme-dark .th-categoria {
+  border-color: #9333ea;
+  color: #d8b4fe;
+  background: #3b2354;
+}
+
+:root.theme-dark .th-edad,
+:root.theme-dark .th-precio {
+  border-color: #2563eb;
+  color: #bfdbfe;
+  background: #1e3a5f;
+}
+
+:root.theme-dark .th-rol,
+:root.theme-dark .th-stock {
+  border-color: #16a34a;
+  color: #bbf7d0;
+  background: #193827;
+}
+
+:root.theme-dark .th-acciones,
+:root.theme-dark .th-correo {
+  border-color: #db2777;
+  color: #fbcfe8;
+  background: #4a2035;
+}
+
+:root:not(.theme-dark) .dashboard-icon-blue {
+  border: 1px solid #c9d3f8;
+  color: #2563eb;
+  background: #eef3ff;
+  box-shadow: none;
+}
+
+:root:not(.theme-dark) .dashboard-icon-violet {
+  border: 1px solid #e2d7f5;
+  color: #7e22ce;
+  background: #f3effa;
+  box-shadow: none;
+}
+
+:root:not(.theme-dark) .dashboard-icon-green {
+  border: 1px solid #b9e7ce;
+  color: #15803d;
+  background: #edf8f1;
+  box-shadow: none;
+}
+
+:root:not(.theme-dark) .dashboard-icon-pink {
+  border: 1px solid #f1d2de;
+  color: #be185d;
+  background: #fdf0f5;
+  box-shadow: none;
+}
+
+:root:not(.theme-dark) .dashboard-icon svg,
+:root:not(.theme-dark) .dashboard-icon svg * {
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  fill: none !important;
+}
+
+:root:not(.theme-dark) .billing-icon,
+:root:not(.theme-dark) .usuario-avatar,
+:root:not(.theme-dark) .billing-account-avatar {
+  color: #2563eb;
+  border-color: #d8defe;
+  background: #eef2ff;
+  box-shadow: none;
+}
+
+:root:not(.theme-dark) .billing-card-admin .billing-icon,
+:root:not(.theme-dark) .billing-account-avatar-violet {
+  color: #7e22ce;
+  border-color: #e2d7f5;
+  background: #f3effa;
+}
+
+:root:not(.theme-dark) .billing-card-user .billing-icon {
+  color: #15803d;
+  border-color: #b9e7ce;
+  background: #edf8f1;
+}
+
+:root.theme-dark .billing-icon,
+:root.theme-dark .usuario-avatar,
+:root.theme-dark .billing-account-avatar {
+  border: 1px solid #2563eb;
+  color: #fff;
+  background: #1d4ed8;
+  box-shadow: none;
+}
+
+:root.theme-dark .billing-card-admin .billing-icon,
+:root.theme-dark .billing-account-avatar-violet {
+  border: 1px solid #9333ea;
+  color: #fff;
+  background: #7e22ce;
+  box-shadow: none;
+}
+
+:root.theme-dark .billing-card-user .billing-icon {
+  border: 1px solid #16a34a;
+  color: #fff;
+  background: #15803d;
+  box-shadow: none;
+}
+
+:root.theme-dark .billing-icon svg,
+:root.theme-dark .usuario-avatar svg,
+:root.theme-dark .billing-account-avatar svg,
+:root.theme-dark .billing-icon svg * {
+  stroke: #fff;
+  color: #fff;
+  fill: none;
+}
+
+:root:not(.theme-dark) .billing-icon,
+:root:not(.theme-dark) .dashboard-icon,
+:root:not(.theme-dark) .metric-icon,
+:root:not(.theme-dark) .usuario-avatar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+:root.theme-dark .billing-icon,
+:root.theme-dark .dashboard-icon,
+:root.theme-dark .metric-icon,
+:root.theme-dark .usuario-avatar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+:root:not(.theme-dark) .billing-icon,
+:root:not(.theme-dark) .usuario-avatar {
+  color: #2563eb;
+  border: 1px solid #cbd5f5;
+  background: #eef2ff;
+}
+
+:root:not(.theme-dark) .billing-card-admin .billing-icon {
+  color: #7e22ce;
+  border: 1px solid #ddd1ef;
+  background: #f3effa;
+}
+
+:root:not(.theme-dark) .billing-card-user .billing-icon {
+  color: #15803d;
+  border: 1px solid #b9e7ce;
+  background: #edf8f1;
+}
+
+:root.theme-dark .billing-icon,
+:root.theme-dark .usuario-avatar {
+  color: #fff;
+  border: 1px solid #2563eb;
+  background: #1d4ed8;
+}
+
+:root.theme-dark .billing-card-admin .billing-icon {
+  color: #fff;
+  border: 1px solid #9333ea;
+  background: #7e22ce;
+}
+
+:root.theme-dark .billing-card-user .billing-icon {
+  color: #fff;
+  border: 1px solid #16a34a;
+  background: #15803d;
+}
+
+:root:not(.theme-dark) .billing-icon svg,
+:root:not(.theme-dark) .billing-icon svg *,
+:root:not(.theme-dark) .usuario-avatar svg,
+:root:not(.theme-dark) .usuario-avatar svg *,
+:root:not(.theme-dark) .dashboard-icon svg,
+:root:not(.theme-dark) .dashboard-icon svg * {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  fill: none;
+}
+
+:root.theme-dark .billing-icon svg,
+:root.theme-dark .billing-icon svg *,
+:root.theme-dark .usuario-avatar svg,
+:root.theme-dark .usuario-avatar svg *,
+:root.theme-dark .dashboard-icon svg,
+:root.theme-dark .dashboard-icon svg * {
+  width: 21px;
+  height: 21px;
+  stroke: #fff;
+  stroke-width: 2.1;
+  fill: none;
+  color: #fff;
+}
+
+/* Dark-theme icon and form overrides: keep local component styles from restoring pastels. */
+:root.theme-dark .sidebar-icon-blue {
+  border-color: #2563eb !important;
+  color: #eff6ff !important;
+  background: #1d4ed8 !important;
+}
+
+:root.theme-dark .sidebar-icon-violet {
+  border-color: #9333ea !important;
+  color: #faf5ff !important;
+  background: #7e22ce !important;
+}
+
+:root.theme-dark .sidebar-icon-pink,
+:root.theme-dark .sidebar-icon-green {
+  border-color: #16a34a !important;
+  color: #f0fdf4 !important;
+  background: #15803d !important;
+}
+
+:root.theme-dark .account-avatar,
+:root.theme-dark .account-avatar-client,
+:root.theme-dark .usuario-avatar,
+:root.theme-dark .profile-avatar,
+:root.theme-dark .billing-account-avatar,
+:root.theme-dark .billing-account-avatar-violet,
+:root.theme-dark .dropdown-icon,
+:root.theme-dark .dropdown-icon-admin,
+:root.theme-dark .dropdown-icon-client {
+  border: 1px solid #2563eb !important;
+  color: #eff6ff !important;
+  background: #1d4ed8 !important;
+  box-shadow: none !important;
+}
+
+:root.theme-dark .dropdown-icon-client {
+  border-color: #16a34a !important;
+  background: #15803d !important;
+  color: #f0fdf4 !important;
+}
+
+:root.theme-dark .producto-form-page,
+:root.theme-dark .usuario-form-page,
+:root.theme-dark .producto-form-heading,
+:root.theme-dark .usuario-form-heading,
+:root.theme-dark .producto-form-card,
+:root.theme-dark .usuario-form-card,
+:root.theme-dark .producto-form-card .form-section,
+:root.theme-dark .usuario-form-card .form-section,
+:root.theme-dark .producto-form-card .form-actions,
+:root.theme-dark .usuario-form-card .form-actions {
+  border-color: #334155 !important;
+  background: #172033 !important;
+  color: #f1f5f9 !important;
+}
+
+:root.theme-dark .producto-form-card,
+:root.theme-dark .usuario-form-card {
+  box-shadow: none !important;
+}
+
+:root.theme-dark .producto-form-card::before,
+:root.theme-dark .usuario-form-card::before {
+  background: #2563eb !important;
+}
+
+:root.theme-dark .form-field input,
+:root.theme-dark .form-field textarea,
+:root.theme-dark .form-field select,
+:root.theme-dark .input-prefix input,
+:root.theme-dark .input-prefix > span {
+  border: 1px solid #334155 !important;
+  background: #111827 !important;
+  color: #f8fafc !important;
+  box-shadow: none !important;
+}
+
+:root.theme-dark .form-field label,
+:root.theme-dark .form-section-heading h2,
+:root.theme-dark .producto-form-heading h1,
+:root.theme-dark .usuario-form-heading h1,
+:root.theme-dark .producto-form-title p,
+:root.theme-dark .usuario-form-title p,
+:root.theme-dark .form-section-heading p,
+:root.theme-dark .field-help {
+  color: #d1d5db !important;
+}
+
+:root.theme-dark .categoria-badge {
+  border-color: #2563eb;
+  color: #eff6ff;
+  background: #1d4ed8;
+}
+
+:root.theme-dark .text-slate-700,
+:root.theme-dark .text-slate-400,
+:root.theme-dark .text-slate-500 {
+  color: #d1d5db;
+}
+
+:root.theme-dark .text-red-600 {
+  color: #f87171;
+}
+
+:root.theme-dark .category-side-panel,
+:root.theme-dark .category-side-list,
+:root.theme-dark .analytics-chart,
+:root.theme-dark .analytics-chart-header,
+:root.theme-dark .template-line-chart {
+  border-color: #334155;
+  background: #172033;
+}
+
+:root.theme-dark .category-side-dot {
+  filter: none;
+  opacity: 1;
+}
+
+:root:not(.theme-dark) .billing-card-registered .billing-icon,
+:root:not(.theme-dark) .billing-card-admin .billing-icon,
+:root:not(.theme-dark) .billing-card-user .billing-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+:root:not(.theme-dark) .billing-card-registered .billing-icon {
+  border: 1px solid #cbd5f5 !important;
+  color: #2563eb !important;
+  background: #eef2ff !important;
+}
+
+:root:not(.theme-dark) .billing-card-admin .billing-icon {
+  border: 1px solid #ddd1ef !important;
+  color: #7e22ce !important;
+  background: #f3effa !important;
+}
+
+:root:not(.theme-dark) .billing-card-user .billing-icon {
+  border: 1px solid #b9e7ce !important;
+  color: #15803d !important;
+  background: #edf8f1 !important;
+}
+
+:root.theme-dark .billing-card-registered .billing-icon,
+:root.theme-dark .billing-card-admin .billing-icon,
+:root.theme-dark .billing-card-user .billing-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+:root.theme-dark .billing-card-registered .billing-icon {
+  border: 1px solid #2563eb !important;
+  color: #fff !important;
+  background: #2563eb !important;
+}
+
+:root.theme-dark .billing-card-admin .billing-icon {
+  border: 1px solid #9333ea !important;
+  color: #fff !important;
+  background: #9333ea !important;
+}
+
+:root.theme-dark .billing-card-user .billing-icon {
+  border: 1px solid #16a34a !important;
+  color: #fff !important;
+  background: #16a34a !important;
+}
+
+:root:not(.theme-dark) .billing-card .billing-icon svg,
+:root:not(.theme-dark) .billing-card .billing-icon svg * {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  fill: none;
+  color: currentColor;
+}
+
+:root.theme-dark .billing-card .billing-icon svg,
+:root.theme-dark .billing-card .billing-icon svg * {
+  width: 20px;
+  height: 20px;
+  stroke: #fff;
+  stroke-width: 2.1;
+  fill: none;
+  color: #fff;
+}
+
+.table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding: 12px 24px;
+  border-top: 1px solid #edf1f7;
+  background: #fff;
+}
+
+.pagination-range {
+  color: #8392ab;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #dce2ea;
+  border-radius: 10px;
+  color: #67748e;
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.pagination-controls button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pagination-controls button:hover:not(:disabled),
+.pagination-controls .pagination-active {
+  border-color: #5e72e4;
+  color: #fff;
+  background: #5e72e4;
+}
+
+.pagination-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:root.theme-dark .table-pagination {
+  border-color: #334155;
+  background: #172033;
+}
+
+:root.theme-dark .pagination-range {
+  color: #aab1c2;
+}
+
+:root.theme-dark .pagination-controls button {
+  border-color: #334155;
+  color: #d1d5db;
+  background: #111827;
+}
+
+:root.theme-dark .pagination-controls button:hover:not(:disabled),
+:root.theme-dark .pagination-controls .pagination-active {
+  border-color: #2563eb;
+  color: #fff;
+  background: #2563eb;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .comprobante-imprimible,
+  .comprobante-imprimible * {
+    visibility: visible;
+  }
+
+  .comprobante-imprimible {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}

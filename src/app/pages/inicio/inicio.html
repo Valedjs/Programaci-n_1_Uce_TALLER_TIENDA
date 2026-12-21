@@ -1,0 +1,222 @@
+@if (esAdmin()) {
+  <section class="inicio-page" aria-label="Resumen de administración">
+    <header class="inicio-heading">
+      <div>
+        <p>Panel de administración</p>
+        <h2>Resumen general</h2>
+      </div>
+      <a routerLink="/tienda" class="inicio-heading-link">
+        Ver tienda
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </header>
+
+    <div class="dashboard-metrics">
+      <article class="dashboard-card">
+        <div>
+          <span>Productos</span>
+          <strong>{{ productos.value().length }}</strong>
+          <small>Catalogo registrado</small>
+        </div>
+        <span class="dashboard-icon dashboard-icon-blue">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+          </svg>
+        </span>
+      </article>
+
+      <article class="dashboard-card">
+        <div>
+          <span>Unidades</span>
+          <strong>{{ totalStock() }}</strong>
+          <small>En inventario</small>
+        </div>
+        <span class="dashboard-icon dashboard-icon-violet">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16v10H4zM8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+      </article>
+
+      <article class="dashboard-card">
+        <div>
+          <span>Usuarios</span>
+          <strong>{{ usuarios.value().length }}</strong>
+          <small>Cuentas registradas</small>
+        </div>
+        <span class="dashboard-icon dashboard-icon-green">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M3.5 19c.7-3.3 2.5-5 5.5-5s4.8 1.7 5.5 5M15 7.5a2.5 2.5 0 0 1 0 5M16.5 14.5c2.2.4 3.5 1.9 4 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+      </article>
+
+      <article class="dashboard-card">
+        <div>
+          <span>Administradores</span>
+          <strong>{{ administradores() }}</strong>
+          <small>Usuarios privilegiados</small>
+        </div>
+        <span class="dashboard-icon dashboard-icon-pink">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l7 3v5c0 4.4-2.8 8-7 10-4.2-2-7-5.6-7-10V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+      </article>
+    </div>
+
+    <div class="quick-grid">
+      <a routerLink="/productos" class="quick-card quick-card-products">
+        <span class="quick-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+            <path d="m4 7.5 8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+          </svg>
+        </span>
+        <span>
+          <strong>Productos</strong>
+          <small>Gestionar catalogo</small>
+        </span>
+        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+
+      <a routerLink="/usuarios" class="quick-card quick-card-users">
+        <span class="quick-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M3.5 19c.7-3.3 2.5-5 5.5-5s4.8 1.7 5.5 5M15 7.5a2.5 2.5 0 0 1 0 5M16.5 14.5c2.2.4 3.5 1.9 4 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span>
+          <strong>Usuarios</strong>
+          <small>Administrar cuentas</small>
+        </span>
+        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+
+      <a routerLink="/roles" class="quick-card quick-card-roles">
+        <span class="quick-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l7 3v5c0 4.4-2.8 8-7 10-4.2-2-7-5.6-7-10V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M9.5 12l1.7 1.7 3.5-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <span>
+          <strong>Roles</strong>
+          <small>Administrar roles</small>
+        </span>
+        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+
+      <a routerLink="/tienda" class="quick-card quick-card-products">
+        <span class="quick-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h18l-2-5H5L3 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M5 9v10h14V9M9 19v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <span>
+          <strong>Tienda</strong>
+          <small>Ver catalogo de productos</small>
+        </span>
+        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+
+      <a routerLink="/mis_pedidos" class="quick-card quick-card-users">
+        <span class="quick-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 3h10a1 1 0 011 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 011-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span>
+          <strong>Mis pedidos</strong>
+          <small>Historial de compras</small>
+        </span>
+        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+} @else {
+  <section class="inicio-page" aria-label="Inicio de la tienda">
+    <div class="user-dashboard">
+      <article class="user-welcome-card">
+        <div class="user-welcome-copy">
+          <p>Bienvenido a la tienda</p>
+          <h2>Hola, {{ nombre() }}</h2>
+          <span>Encuentra productos, revisa tu carrito y sigue tus compras.</span>
+        </div>
+        <a routerLink="/tienda" class="user-welcome-action">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h18l-2-5H5L3 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M5 9v10h14V9M9 19v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+          </svg>
+          <span>Ir a la tienda</span>
+        </a>
+      </article>
+    </div>
+
+    <div class="user-actions-panel">
+      <div class="user-actions-heading">
+        <div>
+          <p>Accesos rápidos</p>
+          <h6>¿Qué deseas hacer?</h6>
+        </div>
+      </div>
+
+      <div class="quick-grid user-quick-grid">
+        <a routerLink="/tienda" class="quick-card quick-card-products">
+          <span class="quick-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h18l-2-5H5L3 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M5 9v10h14V9M9 19v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span><strong>Tienda</strong><small>Ver productos del catálogo</small></span>
+          <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+
+        <a routerLink="/carrito" class="quick-card quick-card-roles">
+          <span class="quick-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 4h2l2.4 11h10.2L20 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="9" cy="19" r="1.5" fill="currentColor"></circle>
+              <circle cx="17" cy="19" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span><strong>Mi carrito</strong><small>Revisar lo que elegiste</small></span>
+          <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+
+        <a routerLink="/mis_pedidos" class="quick-card quick-card-users">
+          <span class="quick-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 3h9l3 3v15H6V3Zm3 7h6M9 14h6M9 18h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span><strong>Mis pedidos</strong><small>Historial de compras</small></span>
+          <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+}

@@ -1,0 +1,120 @@
+<div class="roles-page">
+  <div class="roles-card">
+    <div class="roles-header">
+      <div>
+        <h6>Roles</h6>
+        <p>{{ rolesFiltrados().length }} roles registrados</p>
+      </div>
+      <div class="roles-actions">
+        <input
+          type="search"
+          class="roles-search"
+          placeholder="Buscar rol..."
+          aria-label="Buscar rol"
+          [value]="filtro()"
+          (input)="actualizarFiltro($event)" />
+        <a routerLink="/roles/nuevo" class="roles-new">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M5.5 19c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5M18 8v6m-3-3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span>Nuevo rol</span>
+        </a>
+      </div>
+    </div>
+
+    @if (roles.isLoading()) {
+      <div class="roles-state">Cargando roles...</div>
+    } @else if (roles.error()) {
+      <div class="roles-state roles-error">No se pudieron cargar los roles. ¿Está encendida la API?</div>
+    } @else {
+      <div class="roles-table-wrap">
+        <table class="roles-table">
+          <thead>
+            <tr>
+              <th class="roles-th"><span class="roles-th-bubble roles-th-id">ID</span></th>
+              <th class="roles-th"><span class="roles-th-bubble roles-th-nombre">Nombre</span></th>
+              <th class="roles-th"><span class="roles-th-bubble roles-th-descripcion">Descripción</span></th>
+              <th class="roles-th"><span class="roles-th-bubble roles-th-pantallas">Pantallas</span></th>
+              <th class="roles-th roles-th-center"><span class="roles-th-bubble roles-th-usuarios">Usuarios</span></th>
+              <th class="roles-th roles-actions-header"><span class="roles-th-bubble roles-th-acciones">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (rol of rolesPagina(); track rol.id) {
+              <tr>
+                <td>#{{ rol.id }}</td>
+                <td class="roles-name">{{ rol.nombre }}</td>
+                <td>{{ rol.descripcion || 'Sin descripción' }}</td>
+                <td>
+                  <div class="roles-pantallas">
+                    @for (pantalla of rol.pantallas; track pantalla) {
+                      <span class="roles-pantalla">{{ nombrePantalla(pantalla) }}</span>
+                    } @empty {
+                      <span class="roles-pantallas-empty">Sin pantallas</span>
+                    }
+                  </div>
+                </td>
+                <td>{{ rol.usuarios }}</td>
+                <td class="roles-actions-cell">
+                  <div class="roles-actions-row">
+                    <a
+                      [routerLink]="['/roles', rol.id, 'editar']"
+                      class="roles-edit"
+                      [attr.aria-label]="'Editar ' + rol.nombre"
+                      [attr.title]="'Editar ' + rol.nombre">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                        <path d="m13.5 6.5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                      </svg>
+                    </a>
+                    <button
+                      type="button"
+                      class="roles-delete"
+                      (click)="eliminar(rol)"
+                      [disabled]="eliminandoId() !== null"
+                      [attr.aria-label]="'Eliminar ' + rol.nombre"
+                      [attr.title]="eliminandoId() === rol.id ? 'Eliminando...' : 'Eliminar ' + rol.nombre">
+                      @if (eliminandoId() === rol.id) {
+                        <svg class="roles-delete-spinner" viewBox="0 0 24 24" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" opacity=".25"></circle>
+                          <path d="M21 12a9 9 0 0 1-9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                        </svg>
+                      } @else {
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-2 6h10l-.7 9.1A2 2 0 0 1 14.3 20H9.7a2 2 0 0 1-2-1.9L7 9Zm3 2v6h2v-6h-2Zm4 0v6h2v-6h-2Z" fill="currentColor"></path>
+                        </svg>
+                      }
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="roles-empty">No hay roles registrados.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (rolesFiltrados().length > 0) {
+        <nav class="roles-pagination" aria-label="Paginación de roles">
+          <span>{{ rangoRoles() }}</span>
+          <div>
+            <button type="button" [disabled]="pagina() === 1" (click)="cambiarPagina(pagina() - 1)">Anterior</button>
+            @for (numero of paginas(); track numero) {
+              <button
+                type="button"
+                [class.active]="pagina() === numero"
+                (click)="cambiarPagina(numero)">
+                {{ numero }}
+              </button>
+            }
+            <button type="button" [disabled]="pagina() === totalPaginas()" (click)="cambiarPagina(pagina() + 1)">Siguiente</button>
+          </div>
+        </nav>
+      }
+    }
+  </div>
+</div>

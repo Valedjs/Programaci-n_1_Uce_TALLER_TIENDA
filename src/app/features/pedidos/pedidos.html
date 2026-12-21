@@ -1,0 +1,184 @@
+<div class="pedidos-page w-full px-6 py-6 mx-auto">
+  <div class="pedidos-card relative flex flex-col min-w-0 break-words">
+    <div class="pedidos-header">
+      <div>
+        <h6>{{ esAdministrador ? 'Todos los pedidos' : 'Mis pedidos' }}</h6>
+        <p>{{ pedidos.value().length }} pedido(s) registrados</p>
+      </div>
+      <a routerLink="/tienda" class="btn-ir-tienda">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10l1-5h14l1 5M4 10h16v10H4V10zM9 20v-5h6v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>Ir a la tienda</span>
+      </a>
+    </div>
+
+    @if (!pedidos.isLoading() && !pedidos.error() && pedidos.value().length > 0) {
+      <section class="pedidos-metrics" aria-label="Resumen de pedidos">
+        <article class="pedido-metric">
+          <span class="pedido-metric-icon pedido-metric-blue">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 3h10a1 1 0 011 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 011-1zM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <div>
+            <span>Total gastado</span>
+            <strong>{{ totalGastado() | currency: 'USD' }}</strong>
+          </div>
+        </article>
+
+        <article class="pedido-metric">
+          <span class="pedido-metric-icon pedido-metric-violet">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+              <path d="M12 12l8-4.5M12 12l-8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+            </svg>
+          </span>
+          <div>
+            <span>En proceso</span>
+            <strong>{{ pedidosActivos() }}</strong>
+          </div>
+        </article>
+
+        <article class="pedido-metric">
+          <span class="pedido-metric-icon pedido-metric-green">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="m8.5 12 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <div>
+            <span>Entregados</span>
+            <strong>{{ pedidosEntregados() }}</strong>
+          </div>
+        </article>
+      </section>
+    }
+
+    @if (esAdministrador && !pedidos.isLoading() && !pedidos.error() && productosMasVendidos().length > 0) {
+      <section class="productos-vendidos" aria-label="Productos más vendidos">
+        <header class="productos-vendidos-header">
+          <div>
+            <p>Ventas por producto</p>
+            <h6>Productos más vendidos</h6>
+          </div>
+          <span>Top {{ productosMasVendidos().length }}</span>
+        </header>
+
+        <div class="productos-vendidos-lista">
+          @for (producto of productosMasVendidos(); track producto.id; let i = $index) {
+            <article class="producto-vendido">
+              <strong class="producto-vendido-rank">{{ i + 1 }}</strong>
+              <div class="producto-vendido-info">
+                <div class="producto-vendido-titulo">
+                  <strong>{{ producto.nombre }}</strong>
+                  <span>{{ producto.cantidad }} unidad(es)</span>
+                </div>
+                <div class="producto-vendido-barra">
+                  <span [style.width.%]="(producto.cantidad / maxVentas()) * 100"></span>
+                </div>
+              </div>
+              <strong class="producto-vendido-ingresos">{{ producto.ingresos | currency: 'USD' }}</strong>
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    @if (pedidos.isLoading()) {
+      <div class="pedidos-state">
+        <span class="pedidos-spinner"></span>
+        Cargando pedidos...
+      </div>
+    } @else if (pedidos.error()) {
+      <div class="pedidos-state pedidos-state-error">
+        <p>No se pudieron cargar tus pedidos.</p>
+        <button type="button" (click)="pedidos.reload()">Reintentar</button>
+      </div>
+    } @else if (pedidos.value().length === 0) {
+      <div class="pedidos-empty">
+        <div class="pedidos-empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 3h10a1 1 0 011 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 011-1zM9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <p>{{ esAdministrador ? 'No hay pedidos registrados' : 'Aún no tienes pedidos' }}</p>
+        <span>{{ esAdministrador ? 'Las compras aparecerán aquí.' : 'Cuando compres algo, aparecerá aquí.' }}</span>
+        <a routerLink="/tienda">Ir a la tienda</a>
+      </div>
+    } @else {
+      <div class="pedidos-list">
+        @for (p of pedidos.value(); track p.id) {
+          <article class="pedido-row" [class.pedido-open]="abierto() === p.id">
+            <button type="button" class="pedido-summary" (click)="alternar(p.id)" [attr.aria-expanded]="abierto() === p.id">
+              <span class="pedido-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 3h10a1 1 0 011 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 011-1zM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+
+              <div class="pedido-identity">
+                <strong>Pedido #{{ p.id }}</strong>
+                @if (esAdministrador) {
+                  <span>{{ p.usuario_nombre }} · {{ p.usuario_email }}</span>
+                }
+                <span>{{ p.creado_en | date: 'dd/MM/yyyy HH:mm' }} · {{ unidades(p) }} unidad(es)</span>
+              </div>
+
+              <span class="pedido-status pedido-status-{{ p.estado }}">
+                <i></i>{{ estados[p.estado].etiqueta }}
+              </span>
+
+              <strong class="pedido-total">{{ p.total | currency: 'USD' }}</strong>
+
+              <svg class="pedido-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+
+            @if (abierto() === p.id) {
+              <div class="pedido-detail">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th class="pedido-cell-number">Cantidad</th>
+                      <th class="pedido-price">Precio</th>
+                      <th class="pedido-cell-number">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (item of p.items; track item.producto_id) {
+                      <tr>
+                        <td>{{ item.nombre_producto }}</td>
+                        <td class="pedido-cell-number">{{ item.cantidad }}</td>
+                        <td class="pedido-price pedido-muted">{{ item.precio_unitario | currency: 'USD' }}</td>
+                        <td class="pedido-cell-number pedido-subtotal">{{ item.subtotal | currency: 'USD' }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="2">Total</td>
+                      <td class="pedido-price"></td>
+                      <td class="pedido-cell-number">{{ p.total | currency: 'USD' }}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+
+                <div class="pedido-acciones">
+                  <a [routerLink]="['/mis_pedidos', p.id, 'comprobante']" class="btn-comprobante">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 3h10a1 1 0 011 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 011-1zM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <span>Ver comprobante</span>
+                  </a>
+                </div>
+              </div>
+            }
+          </article>
+        }
+      </div>
+    }
+  </div>
+</div>

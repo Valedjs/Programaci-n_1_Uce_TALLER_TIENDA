@@ -1,0 +1,27 @@
+<div class="layout-shell">
+  <div class="layout-background" aria-hidden="true"></div>
+  <app-sidebar [class.sidebar-open]="sidebarOpen()" />
+
+  @if (sidebarOpen()) {
+    <button
+      type="button"
+      class="sidebar-backdrop"
+      aria-label="Cerrar menu"
+      (click)="closeSidebar()">
+    </button>
+  }
+
+  <main class="layout-main">
+    <button
+      type="button"
+      class="mobile-menu-button"
+      aria-label="Abrir menu principal"
+      (click)="toggleSidebar()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </svg>
+    </button>
+    <app-navbar />
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,100 @@
+<header class="topbar">
+  <div class="topbar-copy">
+    <ol class="breadcrumb" aria-label="Ruta de navegacion">
+      <li><span>Tienda</span></li>
+      <li aria-current="page">Panel</li>
+    </ol>
+    <h1>Administracion</h1>
+  </div>
+
+  <div class="topbar-actions">
+    <button
+      type="button"
+      class="theme-toggle"
+      [attr.aria-label]="themeService.theme() === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'"
+      [attr.title]="themeService.theme() === 'light' ? 'Modo oscuro' : 'Modo claro'"
+      (click)="themeService.toggleTheme()">
+      @if (themeService.theme() === 'light') {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      }
+    </button>
+
+    <form class="search-box" (submit)="buscar(); $event.preventDefault()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+        <path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </svg>
+      <input
+        type="search"
+        [placeholder]="'Buscar ' + (searchScope() === 'Tienda' ? 'productos o usuarios' : searchScope().toLowerCase()) + '...'"
+        aria-label="Buscar"
+        [value]="searchTerm()"
+        (input)="onSearchInput($event)" />
+      @if (searchTerm()) {
+        <button type="button" class="search-clear" aria-label="Limpiar búsqueda" (click)="limpiarBusqueda()">×</button>
+      }
+    </form>
+
+    <div class="account-menu">
+      <button type="button" class="account-button" aria-label="Abrir menu de usuario" (click)="toggleMenu()">
+        <span class="account-avatar" [class.account-avatar-client]="!esAdministrador()">
+          @if (esAdministrador()) {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 7c.8-3.5 3.2-5 7-5s6.2 1.5 7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          } @else {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="M5.5 19c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          }
+        </span>
+        <span class="account-name">{{ nombreRol() }}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m7 9.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      </button>
+
+      @if (menuOpen()) {
+        <div class="account-dropdown" role="menu">
+          <div class="account-dropdown-header">
+            <span class="account-avatar account-avatar-dropdown">
+              {{ auth.usuario()?.nombre?.charAt(0)?.toUpperCase() || nombreRol().charAt(0) }}
+            </span>
+            <div>
+              <span>{{ auth.usuario()?.email || 'Cuenta de Tienda' }}</span>
+            </div>
+          </div>
+
+          <div class="account-dropdown-divider"></div>
+
+          <a routerLink="/perfil" role="menuitem" class="profile-menu-link" (click)="menuOpen.set(false)">
+            <span class="dropdown-icon dropdown-icon-profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+                <path d="M5.5 19c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span>Mi perfil</span>
+          </a>
+
+          <button type="button" role="menuitem" class="logout-menu-link" (click)="cerrarSesion()">
+            <span class="dropdown-icon dropdown-icon-logout">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</header>

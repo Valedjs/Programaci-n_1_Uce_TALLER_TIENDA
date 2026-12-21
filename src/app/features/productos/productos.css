@@ -1,0 +1,7 @@
+.btn-eliminar:hover {
+  background-color: rgba(220, 38, 38, 0.1);
+}
+.btn-eliminar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
